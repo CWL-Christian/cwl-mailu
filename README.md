@@ -14,6 +14,8 @@
 
 > **Portfolio note.** This repository documents a real, independently configured homelab service. It is a **sanitized case study and example**, not a one-command Mailu installer or an export of live production configuration. Private keys, live tokens, static WAN IP, real passwords, and mailbox data are intentionally excluded.
 
+**Building your own server?** Start with the [build sequence and upstream references](REFERENCES.md), then compare your results with the [verification matrix](docs/07-verification-and-evidence.md).
+
 ![Architecture overview](diagrams/architecture.svg)
 
 ## Executive summary
@@ -138,6 +140,6 @@ sudo certbot certificates
 
 ## References
 
-Official reference links are collected at the end of the detailed documentation. The software and provider names belong to their respective owners. This repository does **not** include live server credentials or proprietary configuration exports.
+See [build references](REFERENCES.md) for vendor docs and standards organized in setup order. The guide distinguishes references linked in the original write-up from the additional material added for readers. The software and provider names belong to their respective owners. This repository does **not** include live server credentials or proprietary configuration exports.
 
 **Last documented:** November 10, 2026.

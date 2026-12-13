@@ -1,5 +1,7 @@
 # 02 | Deployment and configuration record
 
+For upstream setup instructions and step-by-step checks, start with the [Mailu build references](../REFERENCES.md). This chapter records how the CWL installation was configured and tested.
+
 ## Project phases
 
 ### A. Host installation and storage

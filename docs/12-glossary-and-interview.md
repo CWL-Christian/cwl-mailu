@@ -68,6 +68,8 @@ A single network path can filter or fail a probe without disproving global servi
 
 ## Official reference links
 
+See [Mailu build references](../REFERENCES.md) for the full setup sequence and additional upstream documentation. The links below were included in the original write-up.
+
 - [Mailu 2024.06 configuration reference](https://mailu.io/2024.06/configuration.html)
 - [Mailu 2024.06 Compose setup and TLS cert filenames](https://mailu.io/2024.06/compose/setup.html)
 - [Cloudflare email/DNS-only guidance](https://developers.cloudflare.com/dns/troubleshooting/email-issues/)
