@@ -1,5 +1,7 @@
 # Self-Hosted Mailu on a Raspberry Pi 5
 
+![Christian Wood Labs Mailu banner: a retro mail window with the CWL crest and a gold envelope](assets/mailu-banner.png)
+
 **A Raspberry Pi 5, Debian 13, Mailu, Cloudflare, UniFi, and SMTP2GO case study**
 
 **Project status:** Operational for tested inbound and outbound email as of **November 10, 2026**. Monitoring service and recurring timer configured; the first unattended timer firing and Healthchecks failure-alert exercise were still awaiting separate confirmation at the documentation cutoff. Off-device backups and a restore test remain outstanding.
