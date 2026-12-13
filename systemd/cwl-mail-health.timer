@@ -1,0 +1,11 @@
+[Unit]
+Description=Run CWL Mail Health Check Every 15 Minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+AccuracySec=1min
+Unit=cwl-mail-health.service
+
+[Install]
+WantedBy=timers.target

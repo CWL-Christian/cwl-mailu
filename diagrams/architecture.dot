@@ -1,0 +1,29 @@
+digraph CWL {
+ graph [layout=dot, rankdir=TB, bgcolor="transparent", pad=0.25, nodesep=0.6, ranksep=0.70, splines=polyline, fontname="DejaVu Sans", fontsize=11];
+ node [fontname="DejaVu Sans", fontsize=11, penwidth=1.35, style="rounded,filled", shape=box, margin="0.20,0.14", color="#CBD5E1", fillcolor="#F5F8FC", fontcolor="#11263D"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#597187", arrowsize=.75, penwidth=1.4, fontcolor="#526576"];
+ dns [label="Cloudflare DNS\nMX + DNS-only A", fillcolor="#E8F7F2", color="#35A78D"];
+ sender [label="External mail sender\nSMTP 25", fillcolor="#EAF2FB", color="#85ABCE"];
+ client [label="Remote mail client\nIMAPS 993 / SMTP 587", fillcolor="#EAF2FB", color="#85ABCE"];
+ isp [label="Residential ISP\nResidential static IPv4", fillcolor="#FFF7E7", color="#D3A550"];
+ gateway [label="UniFi gateway\nNAT + stateful firewall", fillcolor="#EAF2FB", color="#85ABCE"];
+ admin [label="Management VLAN\nSSH key + private HTTPS tunnel", fillcolor="#EAF2FB", color="#85ABCE"];
+ mail [label="mail VLAN | mail-pi\nRaspberry Pi 5 + Debian 13\nMailu / Postfix / Dovecot / Rspamd / Roundcube", fillcolor="#DFF4ED", color="#148C76", penwidth=2];
+ relay [label="SMTP2GO outbound relay\nAuthenticated STARTTLS 587\nProvider sending IP / rDNS", fillcolor="#FFF1D8", color="#D99C37"];
+ recipient [label="Recipient mail provider\nExample: Gmail", fillcolor="#EAF2FB", color="#85ABCE"];
+ monitor [label="Healthchecks.io + UptimeRobot\nInternal heartbeat / external ports", fillcolor="#F5F0FC", color="#987CCB"];
+ future [label="Future Pi 4 backup server\nOff-device encrypted snapshots", fillcolor="#F3F4F6", color="#BDC5CC", fontcolor="#6E7C87"];
+ {rank=same sender client}
+ {rank=same admin mail}
+ {rank=same relay monitor}
+ sender -> dns [label="MX lookup"];
+ dns -> isp [label="DNS-only origin"];
+ client -> isp [label="Mail protocol"];
+ isp -> gateway [label="Public ingress"];
+ gateway -> mail [label="TCP 25, 587, 993"];
+ admin -> mail [label="Management only", color="#2D9E89"];
+ mail -> relay [label="Outbound transport"];
+ relay -> recipient [label="Final SMTP delivery"];
+ mail -> monitor [label="15-min heartbeat", style=dashed, color="#987CCB"];
+ future -> mail [label="Planned / not deployed", style=dashed, dir=back, color="#BDC5CC"];
+}
