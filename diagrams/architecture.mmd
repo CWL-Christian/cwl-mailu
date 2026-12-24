@@ -1,7 +1,6 @@
 flowchart TD
-  S[External email sender] -->|SMTP TCP 25| DNS[Cloudflare DNS: MX + DNS-only A]
-  DNS --> ISP[Residential ISP: static IPv4]
-  ISP -->|UniFi NAT TCP 25| F[UniFi gateway and firewall]
+  S[External email sender] -.->|MX and A lookup| DNS[Cloudflare DNS]
+  S -->|SMTP TCP 25| F[UniFi gateway and firewall]
   F -->|mail VLAN| PI[Raspberry Pi 5: Debian 13 / Mailu]
   U[Thunderbird on cellular] -->|IMAPS 993 / submission 587| F
   M[Management VLAN] -->|Ed25519 SSH / HTTPS tunnel| PI
@@ -10,4 +9,4 @@ flowchart TD
   PI --> HC[Healthchecks.io: internal heartbeat]
   UM[UptimeRobot] -->|External TCP checks 25 / 587 / 993| F
   PI --- Q[Certbot DNS-01 / Cloudflare API; TLS deploy hook]
-  B[Future Pi 4 off-device backup] -.->|not yet implemented| PI
+  PI -.->|planned only| B[Future Pi 4 off-device backup]

@@ -53,6 +53,10 @@ active
 NEXT Tue 2026-11-10 22:15:00 GMT; LAST -
 ```
 
+## Follow-up evidence
+
+The [access test summary](../evidence/README.md) includes a later trusted Wi-Fi test. Its exact date is unrecorded, so it is separate from the November baseline. See the [pending test criteria](../evidence/README.md#next-verification-session) before changing a status.
+
 ## Suggested future public evidence (carefully redacted)
 
 - Diagram of network boundaries and directional rules, not full firewall export.
@@ -63,3 +67,5 @@ NEXT Tue 2026-11-10 22:15:00 GMT; LAST -
 - Backup repository snapshot and an isolated test-restore checklist with no secrets.
 
 A good case study states its limitations. Do not relabel a one-time test as guaranteed uptime, compliance, complete hardening, or redundancy.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

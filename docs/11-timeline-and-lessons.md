@@ -4,13 +4,16 @@
 
 | Period / date | Milestone |
 |---|---|
-| October 21, 2026 | Registered `example.com` with Cloudflare and started planning service architecture |
+| October 21, 2026 | Registered the lab domain (represented by `example.com`) with Cloudflare and started planning service architecture |
 | October 22-29, 2026 | Built UniFi VLAN segmentation; experimented with DNS, ISP IPv6/PTR limitations and network ACL validation |
 | October 29, 2026 | Raspberry Pi 5 Debian 13/NVMe host operational; Mailu deployed; local admin and SSH key access; DKIM work underway |
 | Late October / early November 2026 | Public TLS with Cloudflare DNS-01, Certbot deploy hook; extensive SMTP/TLS/DNS tests |
 | November 9, 2026 | ISP PTR restriction resolved as a design constraint rather than a network misconfiguration; authenticated SMTP2GO outbound relay delivered to Gmail |
 | November 10, 2026 | Inbound Gmail delivery through corrected MX; cellular Thunderbird, authentication tokens, SPF/DKIM/DMARC real-message validation, UptimeRobot and internal Healthchecks systemd monitoring tested |
 | After November 10, 2026 | Dedicated Pi 4 off-device backup/restore, first unattended timer and Healthchecks failure alert proof, tighter DMARC policy and maintenance cycle planned |
+| Follow-up, date unrecorded | [Trusted Wi-Fi access](08-troubleshooting-runbook.md#trusted-wi-fi-timeout) restored after DNS and firewall changes |
+| December 13, 2026 | Published the sanitized case study and references |
+| December 24, 2026 | Revised documentation and added offline tests. The live verification baseline is unchanged. |
 
 These are engineering notes reconstructed from the project conversation and saved progress, not a change-management audit log with commit hashes or immutable evidence.
 
@@ -43,3 +46,5 @@ These are engineering notes reconstructed from the project conversation and save
 - Email: Postfix, Dovecot, MX, SMTP vs submission, IMAPS, TLS, SPF, DKIM, DMARC, PTR, relay design.
 - Operations: independent external monitoring, watchdog heartbeats, troubleshooting and future recovery planning.
 - Communication: documented engineering decision record for the ISP constraint; test/evidence matrix and interview explanations.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

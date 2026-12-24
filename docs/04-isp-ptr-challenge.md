@@ -25,18 +25,9 @@ A reachable SMTP listener did not solve outbound deliverability: many receiving 
 
 ## Chosen architecture
 
-```text
-                    INBOUND                           OUTBOUND
-External SMTP sender                          Authenticated mail client
-         |                                              |
-MX -> mail.example.com                       Mailu
-         |                                              |
-Residential IPv4 -> UniFi -> Mailu            SMTP2GO authenticated relay
-         |                                              |
-Local Dovecot mailbox                         Recipient MX (e.g., Gmail)
+![Direct inbound SMTP remains on the Pi. Outgoing messages use the authenticated relay because the ISP restricts custom PTR records.](../diagrams/ptr.svg)
 
-Public TCP/25 remains inbound.              SMTP2GO provides sending IP/rDNS.
-```
+[Inbound and outbound mail paths](../diagrams/flows.svg)
 
 The smarthost entry is `RELAYHOST=[mail.smtp2go.com]:587` with encrypted transport and dedicated SMTP2GO credentials held in the protected runtime configuration. The bracket syntax prevents Postfix from treating the relay hostname as an MX lookup target. The Relay uses SMTP submission on 587 rather than attempting to deliver each outgoing message directly from the residence.
 
@@ -59,3 +50,5 @@ SMTP2GO issued custom domain records for the envelope/bounce subdomain and DKIM.
 - **Problem solving was part of the engineering work.** An operational constraint led to a deliberate, tested change of architecture instead of a fragile workaround such as falsifying DNS.
 
 **Interview summary:** “My ISP allowed port 25 but reserved custom reverse DNS for the business tier. I kept the Pi receiving email through its MX and forwarded TCP/25, but configured Mailu's Postfix to send authenticated TLS mail through SMTP2GO. I published its delegated return-path/DKIM records and verified real Gmail SPF, DKIM, and DMARC passes. That separated mailbox hosting from outbound sending reputation without paying for a business-line upgrade.”
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

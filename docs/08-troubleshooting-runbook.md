@@ -99,12 +99,19 @@ systemctl is-active certbot.timer
 **Evidence:** The journal logged `Deactivated successfully` and `Finished`, and the exit status was successful.  
 **Action:** Check timer `enabled`/`active`, `LAST` and next schedule; do not create a permanently running daemon unnecessarily.
 
+### Trusted Wi-Fi timeout
+
+The same phone worked over cellular and timed out on trusted Wi-Fi. I added a local DNS answer for the existing mail hostname and permitted the trusted network to reach IMAPS 993 and submission 587. I confirmed the internal DNS answer and sent and received test messages. Both settings changed, so the record cannot attribute the recovery to just one of them.
+
+For a repeat incident, compare the local and external DNS answers privately. Test the two client services separately and keep administrative HTTPS on its management path.
+
 ## Common failure mapping
 
 | Symptom | First place to inspect | Next action |
 |---|---|---|
 | No inbound external mail | `dig MX`, UniFi TCP/25, `smtp` logs | Separate DNS routing from transport/recipient rejection |
 | Outbound queues grow | Postfix `postqueue -p`, SMTP2GO relay logs/limits | Check relay credentials, quota, DNS and TLS |
+| Mail works on cellular only | Local DNS and trusted-client rules | Compare resolution and confirm access to 993 and 587 |
 | IMAP works inside but not on cellular | UniFi TCP/993, TLS handshake, client token | Validate with independent external host |
 | Certificate warning | `openssl s_client`, `certbot certificates`, deploy hook | Compare served vs stored certificate; do not expose private key |
 | Healthy UptimeRobot but email doesn't arrive | Postfix/antispam/recipient policy | TCP up is not message delivery |
@@ -114,3 +121,5 @@ systemctl is-active certbot.timer
 ## Important safety rule
 
 This runbook favors **read-only diagnostics first**. It does not contain a blind delete-queues command, a mass `docker compose down -v`, or a certificate-private-key dump. Preserve evidence and make reversible changes.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

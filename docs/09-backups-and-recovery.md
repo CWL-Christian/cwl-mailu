@@ -49,3 +49,5 @@ This is a **design proposal**, not implemented deployment. Exact network ACLs, u
 - Monitor repository health, free space and **latest successful backup timestamp**; don't mistake “job ran” for “data was recoverable.”
 
 No backup credentials, encryption password, email content or live archive are included in this GitHub repository or PDF.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

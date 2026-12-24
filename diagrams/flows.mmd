@@ -1,6 +1,7 @@
 flowchart LR
   subgraph inbound[Inbound path]
-    A[Sender MTA] --> B[MX DNS] --> C[UniFi TCP 25] --> D[Mailu Postfix / filter] --> E[Dovecot mailbox]
+    A[Sender MTA] -.->|MX and A lookup| B[DNS]
+    A -->|SMTP 25| C[UniFi TCP 25] --> D[Mailu Postfix / filter] --> E[Dovecot mailbox]
   end
   subgraph outbound[Outbound path]
     F[Mail client] --> G[Mailu submission 587] --> H[SMTP2GO smarthost 587] --> I[Recipient MTA]

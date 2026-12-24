@@ -4,13 +4,17 @@
 
 Provide an internet-reachable email service for `example.com` using a low-power Raspberry Pi without granting the mail host general access to the privileged management LAN. Keep web administration private and make the ISP's reverse-DNS limitation irrelevant to outbound delivery.
 
+![DNS lookups, SMTP delivery, client access and management paths](../diagrams/architecture.svg)
+
 ## Physical and logical topology
+
+Addresses and hostnames below are documentation substitutes. The real DNS-only mail record returns the public address to clients. These examples omit that address.
 
 - **Hardware:** Raspberry Pi 5 with 8 GB RAM, GeeekPi P33 PoE+ NVMe HAT, 500 GB WD Blue SN5100 NVMe, powered from UniFi PoE infrastructure.
 - **OS:** Debian 13 (Trixie) ARM64, hostname `mail-pi`, boot and root partitions on NVMe (`nvme0n1p1`, `nvme0n1p2`).
 - **Switch and gateway:** UniFi gateway and managed PoE switching. The service host resides in **a dedicated public-services VLAN**; administrative clients reside in **a separate management VLAN**.
 - **Service LAN:** reserved `192.0.2.37` via DHCP reservation, **not** manually configured static IPv4 in Debian.
-- **Docker network:** `198.51.100.0/24`, chosen to avoid overlapping home networks.
+- **Docker network:** `198.51.100.0/24`, illustrating a subnet separate from the service LAN.
 - **Public transport:** residential static IPv4 supplied by Residential ISP. The public IPv4 itself is intentionally omitted from the public repository.
 - **Public DNS:** Cloudflare authoritative DNS; `mail.example.com` is **DNS only**.
 
@@ -18,9 +22,8 @@ Provide an internet-reachable email service for `example.com` using a low-power 
 
 ```text
 INBOUND INTERNET EMAIL
-External sender -> public DNS MX (priority 1)
- -> mail.example.com A (DNS only)
- -> Residential ISP IPv4 -> UniFi NAT TCP 25
+Lookup: sending server resolves MX, then the target's DNS-only A record.
+Delivery: sending server -> residential IPv4 -> UniFi NAT TCP 25
  -> Pi mail VLAN -> Mailu front / Postfix
  -> spam processing + recipient policy -> Dovecot mailbox
 
@@ -76,4 +79,8 @@ Persistent bind-mounted state: beneath `/mailu/` (mail, data, DKIM, filters, cer
 5. **One-node deployment:** low cost and educational clarity, at the cost of single-host and single-ISP failure domains.
 6. **No AAAA yet:** no false advertisement of IPv6 reachability while ISP delegation/support is unresolved.
 
-See [editable Mermaid diagram](../diagrams/architecture.mmd) and [SVG architecture](../diagrams/architecture.svg).
+![Separate inbound and outbound message delivery paths](../diagrams/flows.svg)
+
+See [editable Mermaid diagram](../diagrams/architecture.mmd) and [message flow source](../diagrams/flows.mmd). The SVG illustrations are maintained separately.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

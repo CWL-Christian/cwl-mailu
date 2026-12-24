@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="583" viewBox="0 0 1200 583" role="img" aria-labelledby="title desc">
+<title id="title">Why I used an outbound relay</title><desc id="desc">The internet provider required a business plan for a custom reverse DNS record.</desc>
+<defs>
+<linearGradient id="blue"><stop stop-color="#072369"/><stop offset="1" stop-color="#1769c6"/></linearGradient>
+<pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#23314a"/></pattern>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffcb57"/></marker>
+</defs>
+<rect width="1200" height="583" fill="#c4c9d1" stroke="#505666" stroke-width="5"/>
+<rect x="5" y="5" width="1190" height="48" fill="url(#blue)"/>
+<rect x="6" y="58" width="1188" height="479" fill="#10172a" stroke="#070d20" stroke-width="3"/>
+<rect x="6" y="58" width="1188" height="479" fill="url(#grid)"/>
+<g font-family="DejaVu Sans, sans-serif">
+<path d="M21 18h34v23H21Z M21 18L38 32L55 18" fill="#ffcf56" stroke="#131c3d" stroke-width="2"/>
+<text x="70" y="37" fill="white" font-size="21" font-weight="700">CHRISTIAN WOOD LABS  /  MAILU                                     03 / 04</text>
+<rect x="1080" y="13" width="32" height="31" stroke="#f2f6ff" stroke-width="2" fill="#c6cbd3"/>
+<text x="1087" y="36" fill="#122039" font-size="21" font-weight="700">−</text>
+<rect x="1118" y="13" width="32" height="31" stroke="#f2f6ff" stroke-width="2" fill="#c6cbd3"/>
+<text x="1125" y="36" fill="#122039" font-size="21" font-weight="700">□</text>
+<rect x="1156" y="13" width="32" height="31" stroke="#f2f6ff" stroke-width="2" fill="#c6cbd3"/>
+<text x="1163" y="36" fill="#122039" font-size="21" font-weight="700">×</text>
+<text x="34" y="107" fill="#ffcb57" font-size="33" font-weight="700">Why I used an outbound relay</text>
+<text x="34" y="149" fill="#89caff" font-size="18" font-weight="700">01    CONSTRAINT    /    REVERSE DNS</text>
+<rect x="34" y="161" width="340" height="133" rx="6" stroke="#547195" stroke-width="2" fill="#1d2a43"/>
+<path d="M34 161h340" stroke="#60b2ff" stroke-width="5"/>
+<text x="52" y="201" fill="#fff" font-size="24" font-weight="700">Residential ISP</text>
+<text x="52" y="239" fill="#d3e1f6" font-size="20" font-weight="400">Port 25 allowed</text>
+<text x="52" y="269" fill="#d3e1f6" font-size="20" font-weight="400">Custom PTR on business tier</text>
+<path d="M381 226h40" stroke="#ffcb57" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="430" y="161" width="340" height="133" rx="6" stroke="#547195" stroke-width="2" fill="#1d2a43"/>
+<path d="M430 161h340" stroke="#60b2ff" stroke-width="5"/>
+<text x="448" y="201" fill="#fff" font-size="24" font-weight="700">Design choice</text>
+<text x="448" y="239" fill="#d3e1f6" font-size="20" font-weight="400">Keep the residential plan</text>
+<text x="448" y="269" fill="#d3e1f6" font-size="20" font-weight="400">and host mailboxes locally</text>
+<path d="M777 226h40" stroke="#ffcb57" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="826" y="161" width="340" height="133" rx="6" stroke="#547195" stroke-width="2" fill="#1d2a43"/>
+<path d="M826 161h340" stroke="#ffcb57" stroke-width="5"/>
+<text x="844" y="201" fill="#fff" font-size="24" font-weight="700">Inbound path</text>
+<text x="844" y="239" fill="#d3e1f6" font-size="20" font-weight="400">Point MX at the mail host</text>
+<text x="844" y="269" fill="#d3e1f6" font-size="20" font-weight="400">Keep direct SMTP delivery</text>
+<text x="34" y="338" fill="#89caff" font-size="18" font-weight="700">02    CHANGE    /    OUTGOING MAIL</text>
+<rect x="34" y="350" width="340" height="133" rx="6" stroke="#547195" stroke-width="2" fill="#1d2a43"/>
+<path d="M34 350h340" stroke="#60b2ff" stroke-width="5"/>
+<text x="52" y="390" fill="#fff" font-size="24" font-weight="700">Mailu / Postfix</text>
+<text x="52" y="428" fill="#d3e1f6" font-size="20" font-weight="400">Use an authenticated</text>
+<text x="52" y="458" fill="#d3e1f6" font-size="20" font-weight="400">outbound smarthost</text>
+<path d="M381 415h40" stroke="#ffcb57" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="430" y="350" width="340" height="133" rx="6" stroke="#547195" stroke-width="2" fill="#1d2a43"/>
+<path d="M430 350h340" stroke="#60b2ff" stroke-width="5"/>
+<text x="448" y="390" fill="#fff" font-size="24" font-weight="700">SMTP2GO</text>
+<text x="448" y="428" fill="#d3e1f6" font-size="20" font-weight="400">Send from provider IPs</text>
+<text x="448" y="458" fill="#d3e1f6" font-size="20" font-weight="400">with provider-managed PTR</text>
+<path d="M777 415h40" stroke="#ffcb57" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="826" y="350" width="340" height="133" rx="6" stroke="#547195" stroke-width="2" fill="#1d2a43"/>
+<path d="M826 350h340" stroke="#ffcb57" stroke-width="5"/>
+<text x="844" y="390" fill="#fff" font-size="24" font-weight="700">Verification</text>
+<text x="844" y="428" fill="#d3e1f6" font-size="20" font-weight="400">Inspect the Gmail message</text>
+<text x="844" y="458" fill="#d3e1f6" font-size="20" font-weight="400">and authentication results</text>
+<circle cx="24" cy="560" r="9" fill="#6aaaff" stroke="#0b3470" stroke-width="2"/>
+<text x="44" y="567" fill="#10172a" font-size="18" font-weight="700">Tradeoff   |   Incoming mail stays on the Pi. Outgoing delivery depends on the relay provider.</text>
+</g></svg>

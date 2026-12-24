@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "CWL-MAILU",
+  "title": "Mailu on Debian — Self-hosted email infrastructure",
+  "slug": "mailu-raspberry-pi",
+  "category": "Homelab / Systems Administration",
+  "author": "Christian Wood",
+  "organization": "Christian Wood Labs",
+  "deployment_test_date": "2026-11-10",
+  "published_date": "2026-12-13",
+  "documented_date": "2026-12-24",
+  "status": "operational_at_test_time",
+  "classification": "sanitized-public",
+  "publish_to_website": false,
+  "summary": "Deployed nine Mailu services with Docker Compose on a Debian Raspberry Pi 5. Tested direct inbound SMTP, relayed outbound delivery, DNS authentication, VLAN isolation and manual health checks.",
+  "technologies": [
+    "Debian",
+    "Raspberry Pi 5",
+    "Docker Compose",
+    "Mailu",
+    "Postfix",
+    "Dovecot",
+    "UniFi",
+    "VLAN",
+    "DNS",
+    "SMTP",
+    "IMAPS",
+    "TLS",
+    "Certbot",
+    "Python",
+    "Bash",
+    "systemd",
+    "UptimeRobot",
+    "Healthchecks.io"
+  ],
+  "outcomes": {
+    "services_observed": 9,
+    "inbound_delivery_verified": true,
+    "outbound_relay_verified": true,
+    "sample_spf_dkim_dmarc_passed": true,
+    "external_ports_checked": [
+      25,
+      587,
+      993
+    ],
+    "manual_health_check_verified": true,
+    "timer_configured": true,
+    "unattended_timer_verified": false,
+    "internal_failure_alert_verified": false,
+    "independent_restore_verified": false
+  },
+  "assets": {
+    "banner": "assets/mailu-banner.png",
+    "architecture": "diagrams/architecture.svg",
+    "message_flow": "diagrams/flows.svg",
+    "ptr_decision": "diagrams/ptr.svg",
+    "monitoring": "diagrams/monitoring.svg"
+  },
+  "verification": "docs/07-verification-and-evidence.md",
+  "repository_url": "https://github.com/CWL-Christian/cwl-mailu"
+}

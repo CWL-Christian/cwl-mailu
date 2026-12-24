@@ -4,7 +4,7 @@
 
 | Record / name | Value or policy | Purpose |
 |---|---|---|
-| `A mail.example.com` | Static residential IPv4, withheld publicly; **DNS only** | Resolves the SMTP/IMAP origin |
+| `A mail.example.com` | Static residential IPv4, omitted from this repository; **DNS only** | Resolves the SMTP/IMAP origin |
 | `MX example.com` | Preference `1 mail.example.com.` | Incoming mail destination |
 | `TXT example.com` | `v=spf1 -all` | No authorized SPF senders for the **root envelope domain** in this specific deployment |
 | `TXT dkim._domainkey` | Mailu-generated public DKIM key | Mailu signing verification |
@@ -17,6 +17,8 @@
 **SPF caution:** `v=spf1 -all` on the apex is **not** a universally correct SMTP2GO SPF record. It was chosen because the observed outgoing SMTP **envelope sender** used SMTP2GO's delegated `em123456` subdomain; the visible From domain also obtained aligned DKIM. If another legitimate sender later uses an apex envelope sender, SPF must be revised. Never duplicate SPF TXT policies for the same DNS name.
 
 **DNS-only caution:** The standard Cloudflare proxy does not serve ordinary SMTP, IMAP, or POP3 traffic. Keep the mail hostname unproxied. The MX record itself points to that mail hostname; it is not a Cloudflare HTTP endpoint.
+
+DNS-only records return the origin address. Anyone who knows the actual mail hostname can query it. See [Cloudflare's DNS-only behavior](https://developers.cloudflare.com/dns/proxy-status/#dns-only-records) and [SMTP destination resolution](https://www.rfc-editor.org/rfc/rfc5321.html#section-5).
 
 ## The identities involved in an email
 
@@ -77,3 +79,5 @@ openssl s_client -starttls smtp -connect mail.example.com:587 \
 ## DMARC next steps
 
 Read reports delivered to `dmarc@example.com` for several representative weeks; inventory every permitted sender and forwarding behavior; then consider gradually tightening `p=none` to `quarantine` and finally `reject` with careful external retesting. Aggressively changing DMARC before validating legitimate senders is a good way to block one's own email.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

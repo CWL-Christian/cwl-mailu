@@ -76,3 +76,5 @@ See [Mailu build references](../REFERENCES.md) for the full setup sequence and a
 - [Healthchecks.io ping and failure API](https://healthchecks.io/docs/http_api/)
 - [Let's Encrypt challenge types](https://letsencrypt.org/docs/challenge-types/)
 - [SMTP2GO official website](https://www.smtp2go.com/)
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

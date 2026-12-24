@@ -94,3 +94,5 @@ systemctl is-active certbot.timer
 6. Roll back promptly if the service or security posture regresses.
 
 Never copy live `/mailu/mailu.env`, DNS API secrets, DKIM keys, PEM private keys, or mailbox data into public issue reports or Git history.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

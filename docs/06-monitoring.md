@@ -1,5 +1,7 @@
 # 06 | Monitoring, alerting and health checks
 
+![External TCP checks and outgoing health reports use independent paths](../diagrams/monitoring.svg)
+
 ## Two independent monitoring layers
 
 1. **UptimeRobot, outside the house:** TCP checks for `mail.example.com` ports **25**, **587** and **993** at **5-minute** intervals. The three monitors were confirmed Up, and alerts to an independent **personal Gmail address** plus **mobile push notifications** were tested.
@@ -13,7 +15,7 @@ An external port monitor shows that a TCP handshake can succeed. It does **not**
 |---|---|
 | Docker Compose service inventory | Any missing, stopped, or explicitly unhealthy service among nine expected Mailu services |
 | `/mailu` disk usage | `>=80%` full |
-| Certificate remaining lifetime | Certificate is unreadable or expires in `<=21 days` |
+| Certificate remaining lifetime | Local certificate file is unreadable or expires in `<=21 days` |
 | Certbot scheduled renewal | `certbot.timer` is not active |
 | Postfix queue | More than `20` messages, or any deferred message older than `6 hours` |
 | HTTPS ping | Sends success for clean run and `/fail` with a short diagnostic for failing run |
@@ -30,6 +32,10 @@ These are initial operational thresholds, not service-level objectives; tune the
 - systemd examples: [`../systemd/`](../systemd/)
 
 **Healthchecks URL security:** The check UUID was rotated after an earlier URL was exposed during command entry. The replacement URL was entered with hidden shell input and placed in a root-only file; it is not included in this repository.
+
+### Reproduce the logic offline
+
+From the repository root, run `python3 -m unittest discover -s tests -v`. The [tests](../tests/test_health.py) supply simulated container, disk, certificate, queue and notification responses. They check the script's exit status and selected heartbeat path without accessing Docker, live mail or any monitoring account. They cannot establish that the deployed timer ran or that an operator received an alert.
 
 ## Recorded successful manual validation (November 10, 2026)
 
@@ -54,7 +60,7 @@ NEXT: 2026-11-10 22:15:00 GMT
 LAST: -  (the first timer firing had not yet happened)
 ```
 
-**Evidence boundary:** The schedule was enabled and the service worked manually, but no timer-triggered `LAST` value was yet captured in the conversation. That unattended check and a controlled internal failure notification test were marked for follow-up.
+**Evidence boundary:** The schedule was enabled and the service worked manually, but no timer-triggered `LAST` value was captured in the deployment record. That unattended check and a controlled internal failure notification test were marked for follow-up.
 
 ## Commands to inspect
 
@@ -82,3 +88,5 @@ sudo test -s /etc/cwl-monitor/ping.url && echo 'Ping URL configured'
 - Perform a non-disruptive Healthchecks alert test using its own integration test controls where available, rather than breaking Mailu.
 - Add end-to-end synthetic send/receive monitoring with an independent destination.
 - Consider disk inode, CPU temperature, host OOM, backup staleness, and relay-provider quota alerts after the baseline settles.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)

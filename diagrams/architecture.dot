@@ -11,13 +11,15 @@ digraph CWL {
  mail [label="mail VLAN | mail-pi\nRaspberry Pi 5 + Debian 13\nMailu / Postfix / Dovecot / Rspamd / Roundcube", fillcolor="#DFF4ED", color="#148C76", penwidth=2];
  relay [label="SMTP2GO outbound relay\nAuthenticated STARTTLS 587\nProvider sending IP / rDNS", fillcolor="#FFF1D8", color="#D99C37"];
  recipient [label="Recipient mail provider\nExample: Gmail", fillcolor="#EAF2FB", color="#85ABCE"];
- monitor [label="Healthchecks.io + UptimeRobot\nInternal heartbeat / external ports", fillcolor="#F5F0FC", color="#987CCB"];
+ monitor [label="Healthchecks.io\nInternal heartbeat", fillcolor="#F5F0FC", color="#987CCB"];
  future [label="Future Pi 4 backup server\nOff-device encrypted snapshots", fillcolor="#F3F4F6", color="#BDC5CC", fontcolor="#6E7C87"];
  {rank=same sender client}
  {rank=same admin mail}
  {rank=same relay monitor}
- sender -> dns [label="MX lookup"];
- dns -> isp [label="DNS-only origin"];
+ external [label="UptimeRobot"];
+ sender -> dns [label="MX and A lookup", style=dashed];
+ sender -> isp [label="SMTP 25"];
+ external -> gateway [label="TCP checks 25, 587, 993"];
  client -> isp [label="Mail protocol"];
  isp -> gateway [label="Public ingress"];
  gateway -> mail [label="TCP 25, 587, 993"];

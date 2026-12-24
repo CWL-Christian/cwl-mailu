@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Read-only CWL mail operational diagnostics. Does not display secrets.
+# Read-only CWL mail operational diagnostics. Output can identify the host. Keep it private.
 set -uo pipefail
 printf '\n== Host ==\n'
 hostnamectl --static

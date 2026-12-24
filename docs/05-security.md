@@ -59,3 +59,5 @@ Use `.gitignore`, but remember `.gitignore` does not erase secrets already commi
 ## Known exposures and remaining work
 
 Public-facing SMTP, IMAPS and submission services still require patching and abuse monitoring. The residential single-node architecture has no hot standby; loss of power, the ISP, DNS service, relay provider or Raspberry Pi will affect service. The local backup is not independent of the live device. Review mail-retention policies and privacy requirements before using mail for sensitive or mission-critical workloads.
+
+[Project overview](../README.md) · [Evidence record](../evidence/README.md)
